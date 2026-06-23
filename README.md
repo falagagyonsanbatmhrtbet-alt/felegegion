@@ -1,521 +1,241 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="am">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Student Registration Form</title>
+    <title>የአዲስ ተማሪዎች መመዝገቢያ ፖርታል</title>
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --border-color: #bdc3c7;
-            --bg-color: #f8f9fa;
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --secondary: #475569;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --surface: #ffffff;
+            --background: #f1f5f9;
+            --success: #0d9488;
+            --warning: #b45309;
+            --warning-light: #fef3c7;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .form-container {
-            background-color: #ffffff;
-            width: 100%;
-            max-width: 850px;
-            padding: 40px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            box-sizing: border-box;
-        }
-
-        /* Header Layout matching the original document structure */
-        .header-section {
-            text-align: center;
-            margin-bottom: 30px;
-            position: relative;
-        }
-
-        .header-main-title {
-            font-size: 1.4rem;
-            font-weight: bold;
-            margin-bottom: 20px;
-            color: var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .top-meta-grid {
-            display: grid;
-            grid-template-columns: 150px 1fr 150px;
-            gap: 15px;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .photo-box {
-            border: 2px dashed var(--border-color);
-            height: 160px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
-            background-color: #fafafa;
-            text-align: center;
-            padding: 5px;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .photo-box input[type="file"] {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            cursor: pointer;
-        }
-
-        .photo-preview {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: none;
-        }
-
-        .header-inputs {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .header-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            justify-content: center;
-        }
-
-        .header-row label {
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
-        .header-row input[type="text"] {
-            border: none;
-            border-bottom: 1px dashed var(--border-color);
-            padding: 2px;
-            text-align: center;
-            width: 200px;
-            background: transparent;
-        }
-
-        /* Form Sections */
-        .section-title {
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 5px;
-            margin-top: 35px;
-            margin-bottom: 20px;
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-transform: uppercase;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 15px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        /* Column Span Helpers */
-        .col-3 { grid-column: span 3; }
-        .col-4 { grid-column: span 4; }
-        .col-2 { grid-column: span 2; }
-        .col-6 { grid-column: span 6; }
-        .col-12 { grid-column: span 12; }
-
-        label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #34495e;
-        }
-
-        input[type="text"], input[type="tel"], input[type="number"], select, input[type="date"] {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 0.95rem;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            border-color: #3498db;
-            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
-        }
-
-        /* Grade Checkboxes Grid */
-        .grade-container {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 10px;
-            background: #fdfdfd;
-            padding: 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-        }
-
-        .grade-option {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            font-weight: normal;
-        }
-
-        .grade-option input {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
-
-        /* Signature Section */
-        .signature-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px dashed var(--border-color);
-        }
-
-        .sig-box {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        /* Notice / Footer */
-        .notice-box {
-            margin-top: 30px;
-            background-color: #fff9db;
-            border-left: 4px solid #f59f00;
-            padding: 15px;
-            font-size: 0.9rem;
-            border-radius: 4px;
-        }
-
-        .submit-btn {
-            margin-top: 30px;
-            width: 100%;
-            background-color: #27ae60;
-            color: white;
-            border: none;
-            padding: 14px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background 0.2s;
-            text-transform: uppercase;
-        }
-
-        .submit-btn:hover {
-            background-color: #219653;
-        }
-
-        /* Responsive Breakpoints */
-        @media (max-width: 768px) {
-            .top-meta-grid {
-                grid-template-columns: 1fr;
-            }
-            .photo-box {
-                width: 150px;
-                margin: 0 auto;
-            }
-            .col-4, .col-3, .col-2, .col-6 {
-                grid-column: span 12;
-            }
-            .grade-container {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .signature-section {
-                grid-template-columns: 1fr;
-            }
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--background); color: var(--text-main); padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: var(--surface); border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); overflow: hidden; }
+        .institution-header { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: white; text-align: center; padding: 40px 20px; border-bottom: 4px solid var(--success); }
+        .institution-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+        .institution-header p { color: #93c5fd; font-size: 16px; }
+        .form-body { padding: 40px; }
+        .photo-management-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 40px; background: var(--primary-light); padding: 24px; border-radius: 8px; border: 1px dashed #bfdbfe; }
+        .upload-card { display: flex; flex-direction: column; align-items: center; background: var(--surface); padding: 20px; border-radius: 6px; border: 1px solid var(--border); text-align: center; }
+        .section-header { display: flex; align-items: center; margin: 35px 0 20px 0; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; color: var(--primary); font-size: 18px; font-weight: 700; }
+        .section-header span { background: var(--primary); color: white; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 14px; margin-right: 10px; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px; }
+        .field-group { display: flex; flex-direction: column; }
+        .field-group.span-2 { grid-column: span 2; }
+        label { font-size: 14px; font-weight: 600; color: var(--secondary); margin-bottom: 6px; }
+        input[type="text"], input[type="number"], input[type="tel"], input[type="date"], select { padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+        input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15); }
+        .matrix-container { background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .matrix-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+        .matrix-item { display: flex; align-items: center; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+        .matrix-item input { margin-right: 8px; }
+        .alert-box { display: flex; align-items: flex-start; background-color: var(--warning-light); border-left: 4px solid var(--warning); padding: 16px; border-radius: 4px; margin: 30px 0; color: var(--warning); font-size: 14px; }
+        .btn-submit { display: block; width: 100%; background-color: var(--success); color: white; border: none; border-radius: 6px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; }
+        .btn-submit:disabled { background-color: var(--text-muted); cursor: not-allowed; }
+        @media (max-width: 768px) { .form-grid-3, .form-grid-2, .photo-management-grid { grid-template-columns: 1fr; } .field-group.span-2 { grid-column: span 1; } .matrix-grid { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
 <body>
 
-<div class="form-container">
-    <form id="registrationForm" onsubmit="handleSubmit(event)">
-        
-        <!-- HEADER REGION -->
-        <div class="header-section">
-            <div class="header-main-title">Ethiopian Orthodox Tewahedo Church</div>
-            
-            <div class="top-meta-grid">
-                <!-- Student Photo Box -->
-                <div class="photo-box">
-                    <span class="upload-label">Student Photo<br>(Click to upload)</span>
-                    <input type="file" accept="image/*" onchange="previewImage(this, 'student-preview')">
-                    <img id="student-preview" class="photo-preview" alt="Student Preview">
-                </div>
+<div class="container">
+    <header class="institution-header">
+        <h1>በኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን</h1>
+        <p>የአዲስ ተማሪዎች መመዝገቢያ ቅጽ</p>
+    </header>
 
-                <!-- Center Meta Lines -->
-                <div class="header-inputs">
-                    <div class="header-row">
-                        <label>Diocese:</label>
-                        <input type="text" placeholder="Enter Diocese">
-                    </div>
-                    <div class="header-row">
-                        <label>Woreda / Sub-City:</label>
-                        <input type="text" placeholder="Enter Woreda/Sub-City">
-                    </div>
-                    <div class="header-row">
-                        <label>Sunday School:</label>
-                        <input type="text" placeholder="Enter Sunday School Name">
-                    </div>
-                </div>
-
-                <!-- Parent Photo Box -->
-                <div class="photo-box">
-                    <span class="upload-label">Guardian Photo<br>(Click to upload)</span>
-                    <input type="file" accept="image/*" onchange="previewImage(this, 'guardian-preview')">
-                    <img id="guardian-preview" class="photo-preview" alt="Guardian Preview">
-                </div>
-            </div>
-
-            <h2 style="margin: 10px 0; font-size: 1.6rem; color: var(--primary-color);">NEW STUDENT REGISTRATION FORM</h2>
+    <form class="form-body" id="registrationForm">
+        <div class="form-grid-3">
+            <div class="field-group"><label>ሀገረ ስብከት</label><input type="text" id="diocese"></div>
+            <div class="field-group"><label>ወረዳ / ክፍለ ከተማ</label><input type="text" id="subcity"></div>
+            <div class="field-group"><label>ደብር / ሰንበት ትምህርት ቤት</label><input type="text" id="sunday_school"></div>
         </div>
 
-        <!-- SECTION 1: STUDENT INFO -->
-        <div class="section-title">■ Student Information</div>
-        <div class="form-grid">
-            <div class="form-group col-4">
-                <label>First Name</label>
-                <input type="text" required>
+        <div class="photo-management-grid">
+            <div class="upload-card">
+                <label style="margin-bottom: 8px;">የተማሪ ፎቶ (Student Profile) *</label>
+                <input type="file" id="student_photo" accept="image/*" required>
             </div>
-            <div class="form-group col-4">
-                <label>Father's Name</label>
-                <input type="text" required>
+            <div class="upload-card">
+                <label style="margin-bottom: 8px;">የተጠሪ ፎቶ (Guardian Profile) *</label>
+                <input type="file" id="guardian_photo" accept="image/*" required>
             </div>
-            <div class="form-group col-4">
-                <label>Grandfather's Name</label>
-                <input type="text" required>
-            </div>
+        </div>
 
-            <div class="form-group col-4">
-                <label>Date of Birth</label>
-                <input type="date" id="dob" onchange="calculateAge()" required>
-            </div>
-            <div class="form-group col-2">
-                <label>Gender</label>
-                <select required>
-                    <option value="">Select</option>
-                    <option value="M">Male</option>
-                    <option value="F">Female</option>
+        <h3 class="section-header"><span>፩</span> የተማሪ መረጃ (Personal Profile)</h3>
+        <div class="form-grid-3">
+            <div class="field-group"><label>ስም (First Name) *</label><input type="text" id="fname" required></div>
+            <div class="field-group"><label>የአባት ስም (Father's Name) *</label><input type="text" id="mname" required></div>
+            <div class="field-group"><label>የአያት ስም (Grandfather's Name) *</label><input type="text" id="lname" required></div>
+        </div>
+        <div class="form-grid-3">
+            <div class="field-group"><label>የትውልድ ቀን</label><input type="date" id="dob"></div>
+            <div class="field-group"><label>ዕድሜ</label><input type="number" id="age" min="1"></div>
+            <div class="field-group"><label>የክርስትና ስም</label><input type="text" id="c_name"></div>
+        </div>
+        <div class="form-grid-2">
+            <div class="field-group"><label>የንስሐ አባት ስም</label><input type="text" id="confessor"></div>
+            <div class="field-group"><label>የተማሪ ስልክ ቁጥር</label><input type="tel" id="s_phone"></div>
+        </div>
+        <div class="form-grid-2">
+            <div class="field-group"><label>የመኖሪያ አድራሻ</label><input type="text" id="addr"></div>
+            <div class="field-group"><label>የአጠቃላይ ትምህርት ደረጃ</label><input type="text" id="acad_level"></div>
+        </div>
+
+        <h3 class="section-header"><span>፪</span> የተጠሪ / የቤተሰብ መረጃ (Guardian Information)</h3>
+        <div class="form-grid-2">
+            <div class="field-group span-2"><label>የተጠሪ ሙሉ ስም *</label><input type="text" id="g_name" required></div>
+            <div class="field-group">
+                <label>ዝምድና *</label>
+                <select id="rel" required>
+                    <option value="" disabled selected>ይምረጡ...</option>
+                    <option value="አባት">አባት</option>
+                    <option value="እናት">እናት</option>
+                    <option value="ወንድም">ወንድም</option>
+                    <option value="እህት">እህት</option>
+                    <option value="ሌላ">ሌላ</option>
                 </select>
             </div>
-            <div class="form-group col-2">
-                <label>Age</label>
-                <input type="number" id="age" readonly style="background-color: #eee;">
-            </div>
-            <div class="form-group col-4">
-                <label>Christian Name (Baptism Name)</label>
-                <input type="text">
-            </div>
+        </div>
+        <div class="form-grid-3">
+            <div class="field-group"><label>ወረዳ</label><input type="text" id="g_wereda"></div>
+            <div class="field-group"><label>የቤት ቁጥር</label><input type="text" id="g_house"></div>
+            <div class="field-group"><label>የተጠሪ ስልክ ቁጥር *</label><input type="tel" id="g_phone" required></div>
+        </div>
 
-            <div class="form-group col-6">
-                <label>Spiritual Father's Name (Confessor Priest)</label>
-                <input type="text">
-            </div>
-            <div class="form-group col-6">
-                <label>Phone Number</label>
-                <input type="tel">
-            </div>
+        <h3 class="section-header"><span>፫</span> ተጨማሪ መረጃና የምደባ ክፍል</h3>
+        <div class="form-grid-2" style="margin-bottom: 25px;">
+            <div class="field-group"><label>የተመዘገቡበት ቀን</label><input type="date" id="reg_date"></div>
+        </div>
 
-            <div class="form-group col-3">
-                <label>Residential Sub-City</label>
-                <input type="text">
-            </div>
-            <div class="form-group col-3">
-                <label>Woreda</label>
-                <input type="text">
-            </div>
-            <div class="form-group col-3">
-                <label>House Number</label>
-                <input type="text">
-            </div>
-            <div class="form-group col-3">
-                <label>Academic Grade Level</label>
-                <input type="text">
+        <div class="matrix-container">
+            <label style="color: var(--primary); font-weight: 700;">የሚማሩበት ክፍል (Assigned Class)</label>
+            <div class="matrix-grid">
+                <label class="matrix-item"><input type="radio" name="target_class" value="1ኛ ክፍል"> 1ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="2ኛ ክፍል"> 2ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="3ኛ ክፍል"> 3ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="4ኛ ክፍል"> 4ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="5ኛ ክፍል"> 5ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="6ኛ ክፍል"> 6ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="7ኛ ክፍል"> 7ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="8ኛ ክፍል"> 8ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="9ኛ ክፍል"> 9ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="10ኛ ክፍል"> 10ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="11ኛ ክፍል"> 11ኛ ክፍል</label>
+                <label class="matrix-item"><input type="radio" name="target_class" value="12ኛ ክፍል"> 12ኛ ክፍል</label>
             </div>
         </div>
 
-        <!-- SECTION 2: GUARDIAN INFO -->
-        <div class="section-title">■ Parent / Guardian Information</div>
-        <div class="form-grid">
-            <div class="form-group col-12">
-                <label>Full Name of Guardian</label>
-                <input type="text" required>
-            </div>
-            
-            <div class="form-group col-4">
-                <label>Relationship to Student</label>
-                <input type="text" required>
-            </div>
-            <div class="form-group col-4">
-                <label>Woreda</label>
-                <input type="text">
-            </div>
-            <div class="form-group col-4">
-                <label>House Number</label>
-                <input type="text">
-            </div>
-            <div class="form-group col-12">
-                <label>Phone Number</label>
-                <input type="tel" required>
-            </div>
+        <div class="alert-box">
+            <strong>ማሳሰቢያ፦</strong> የተማሪው/ዋ እና የተጠሪው ፎቶ ግዴታ አብሮ መያያዝ አለበት።
         </div>
 
-        <!-- SECTION 3: ADDITIONAL DETAILS & CLASSES -->
-        <div class="section-title">■ Additional Information</div>
-        <div class="form-grid">
-            <div class="form-group col-12">
-                <label style="margin-bottom: 8px; font-weight: bold;">Select Registered Class / Level:</label>
-                <div class="grade-container">
-                    <label class="grade-option"><input type="radio" name="grade" value="1"> Grade 1</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="2"> Grade 2</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="3"> Grade 3</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="4"> Grade 4</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="5"> Grade 5</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="6"> Grade 6</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="7"> Grade 7</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="8"> Grade 8</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="9"> Grade 9</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="10"> Grade 10</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="11"> Grade 11</label>
-                    <label class="grade-option"><input type="radio" name="grade" value="12"> Grade 12</label>
-                </div>
-            </div>
-        </div>
-
-        <!-- SIGNATURE REGIONS -->
-        <div class="signature-section">
-            <div class="sig-box">
-                <div class="form-group">
-                    <label>Registered By (Full Name)</label>
-                    <input type="text">
-                </div>
-                <div class="form-group">
-                    <label>Signature</label>
-                    <input type="text" placeholder="Digital signature profile">
-                </div>
-                <div class="form-group">
-                    <label>Date</label>
-                    <input type="date">
-                </div>
-            </div>
-
-            <div class="sig-box">
-                <div class="form-group">
-                    <label>Verified By Official (Full Name)</label>
-                    <input type="text">
-                </div>
-                <div class="form-group">
-                    <label>Signature / Stamp</label>
-                    <input type="text" placeholder="Official validation path">
-                </div>
-                <div class="form-group">
-                    <label>Date</label>
-                    <input type="date">
-                </div>
-            </div>
-        </div>
-
-        <!-- FOOTER NOTICE BOX -->
-        <div class="notice-box">
-            <strong>Important Notice:</strong>
-            <p style="margin: 5px 0 0 0;">Both the student's photo and the parent/guardian's photo must be attached together at the time of submission.</p>
-        </div>
-
-        <button type="submit" class="submit-btn">Submit Registration Form</button>
+        <button type="submit" class="btn-submit" id="submitBtn">መረጃውን መዝግብ (Submit)</button>
     </form>
 </div>
 
-<script>
-    // Handles live display of selected uploads
-    function previewImage(input, previewId) {
-        const preview = document.getElementById(previewId);
-        const label = input.previousElementSibling;
-        
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                preview.src = e.target.result;
-                preview.style.display = 'block';
-                if(label) label.style.display = 'none';
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    // Dynamic age engine
-    function calculateAge() {
-        const dobInput = document.getElementById('dob').value;
-        if (!dobInput) return;
-        
-        const dob = new Date(dobInput);
-        const diffMs = Date.now() - dob.getTime();
-        const ageDate = new Date(diffMs); 
-        const calculatedAge = Math.abs(ageDate.getUTCFullYear() - 1970);
-        
-        document.getElementById('age').value = calculatedAge;
-    }
-
-    // Submission handler
-    function handleSubmit(event) {
-        event.preventDefault();
-        alert('Registration Form Submitted Successfully!');
-        console.log("Form processing complete.");
-    }
-</script>
 <script type="module">
-  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+  import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-storage.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
-    apiKey: "AIzaSyCNFxZyWQxSiDCbmyzrUPg6xrY3jNocRoY",
-    authDomain: "registration-form-40803.firebaseapp.com",
-    projectId: "registration-form-40803",
-    storageBucket: "registration-form-40803.firebasestorage.app",
-    messagingSenderId: "890108667929",
-    appId: "1:890108667929:web:c21edfe00c5ed99186a288",
-    measurementId: "G-3KZ4LXDGY3"
+    apiKey: "AIzaSyDsLHkAbdPkOVynH4_NBUvAhwzt2qHpsEA",
+    authDomain: "registered-40668.firebaseapp.com",
+    projectId: "registered-40668",
+    storageBucket: "registered-40668.firebasestorage.app",
+    messagingSenderId: "35012000033",
+    appId: "1:35012000033:web:d50d21de90077b06776660",
+    measurementId: "G-HHRL00TBQ3"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
-</script>
+  const db = getFirestore(app);
+  const storage = getStorage(app);
 
+  document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerText = "እባክዎ ይጠብቁ (Uploading)...";
+
+      try {
+          const studentPhotoFile = document.getElementById('student_photo').files[0];
+          const guardianPhotoFile = document.getElementById('guardian_photo').files[0];
+          
+          let studentPhotoUrl = "";
+          let guardianPhotoUrl = "";
+
+          // Upload student image
+          if (studentPhotoFile) {
+              const studentRef = ref(storage, `students/${Date.now()}_${studentPhotoFile.name}`);
+              const snapshot = await uploadBytes(studentRef, studentPhotoFile);
+              studentPhotoUrl = await getDownloadURL(snapshot.ref);
+          }
+
+          // Upload guardian image
+          if (guardianPhotoFile) {
+              const guardianRef = ref(storage, `guardians/${Date.now()}_${guardianPhotoFile.name}`);
+              const snapshot = await uploadBytes(guardianRef, guardianPhotoFile);
+              guardianPhotoUrl = await getDownloadURL(snapshot.ref);
+          }
+
+          // Fetch Selected radio entry
+          const targetClassElement = document.querySelector('input[name="target_class"]:checked');
+          const selectedClass = targetClassElement ? targetClassElement.value : "";
+
+          // Build object schema payload
+          const formData = {
+              diocese: document.getElementById('diocese').value,
+              subcity: document.getElementById('subcity').value,
+              sundaySchool: document.getElementById('sunday_school').value,
+              firstName: document.getElementById('fname').value,
+              fatherName: document.getElementById('mname').value,
+              grandfatherName: document.getElementById('lname').value,
+              dateOfBirth: document.getElementById('dob').value,
+              age: document.getElementById('age').value,
+              christianName: document.getElementById('c_name').value,
+              confessorFather: document.getElementById('confessor').value,
+              studentPhone: document.getElementById('s_phone').value,
+              address: document.getElementById('addr').value,
+              academicLevel: document.getElementById('acad_level').value,
+              guardianName: document.getElementById('g_name').value,
+              relationship: document.getElementById('rel').value,
+              guardianWereda: document.getElementById('g_wereda').value,
+              guardianHouse: document.getElementById('g_house').value,
+              guardianPhone: document.getElementById('g_phone').value,
+              registrationDate: document.getElementById('reg_date').value,
+              assignedClass: selectedClass,
+              studentPhoto: studentPhotoUrl,
+              guardianPhoto: guardianPhotoUrl,
+              createdAt: serverTimestamp()
+          };
+
+          await addDoc(collection(db, "registrations"), formData);
+          alert("ምዝገባው በተሳካ ሁኔታ ተጠናቋል! (Registration Successful)");
+          document.getElementById('registrationForm').reset();
+      } catch (error) {
+          console.error("Error writing document: ", error);
+          alert("ስህተት አጋጥሟል፣ እባክዎ እንደገና ይሞክሩ።");
+      } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerText = "መረጃውን መዝግብ (Submit)";
+      }
+  });
+</script>
 </body>
-</html># felegegion
+</html>
+admin 
